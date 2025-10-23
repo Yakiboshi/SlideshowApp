@@ -1,24 +1,122 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="13122.16" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24128" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13104.12"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24063"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
         <!--View Controller-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="ViewController" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="SlideshowApp" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" xcode11CocoaTouchSystemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="utq-hx-XkB">
+                                <rect key="frame" x="67" y="598" width="56" height="35"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="戻る"/>
+                                <connections>
+                                    <action selector="backButton:" destination="BYZ-38-t0r" eventType="touchUpInside" id="UVQ-Wy-ZXZ"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="yGE-NL-TRD">
+                                <rect key="frame" x="148" y="598" width="97" height="35"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="再生/停止"/>
+                                <connections>
+                                    <action selector="toggleButton:" destination="BYZ-38-t0r" eventType="touchUpInside" id="swX-eZ-cm8"/>
+                                </connections>
+                            </button>
+                            <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="image1" translatesAutoresizingMaskIntoConstraints="NO" id="NuV-vC-uGw">
+                                <rect key="frame" x="30" y="148" width="333" height="400"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="400" id="Qb2-Gm-xtb"/>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="328" id="TqR-W7-6Ot"/>
+                                </constraints>
+                            </imageView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AlC-C3-F9M">
+                                <rect key="frame" x="270" y="598" width="56" height="35"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="進む"/>
+                                <connections>
+                                    <action selector="nextButton:" destination="BYZ-38-t0r" eventType="touchUpInside" id="PAw-es-zre"/>
+                                </connections>
+                            </button>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="utq-hx-XkB" firstAttribute="top" secondItem="NuV-vC-uGw" secondAttribute="bottom" constant="50" id="0vJ-Bk-GBM"/>
+                            <constraint firstItem="NuV-vC-uGw" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="30" id="BCG-4t-FKm"/>
+                            <constraint firstItem="utq-hx-XkB" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="67" id="GjK-66-flT"/>
+                            <constraint firstItem="NuV-vC-uGw" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="30" id="Sqi-b6-4jh"/>
+                            <constraint firstItem="AlC-C3-F9M" firstAttribute="leading" secondItem="yGE-NL-TRD" secondAttribute="trailing" constant="25" id="ZvY-dg-F6Q"/>
+                            <constraint firstItem="yGE-NL-TRD" firstAttribute="top" secondItem="NuV-vC-uGw" secondAttribute="bottom" constant="50" id="aO1-mm-b6O"/>
+                            <constraint firstItem="yGE-NL-TRD" firstAttribute="leading" secondItem="utq-hx-XkB" secondAttribute="trailing" constant="25" id="eaz-RE-djr"/>
+                            <constraint firstItem="NuV-vC-uGw" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="30" id="gXt-gd-2fR"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="AlC-C3-F9M" secondAttribute="trailing" constant="67" id="ibR-f5-txt"/>
+                            <constraint firstAttribute="trailing" secondItem="NuV-vC-uGw" secondAttribute="trailing" constant="30" id="ijH-dn-A4b"/>
+                            <constraint firstItem="AlC-C3-F9M" firstAttribute="top" secondItem="NuV-vC-uGw" secondAttribute="bottom" constant="50" id="tne-Wz-0xh"/>
+                        </constraints>
                     </view>
+                    <connections>
+                        <outlet property="backButton" destination="utq-hx-XkB" id="7Xf-Ws-iS5"/>
+                        <outlet property="imageView" destination="NuV-vC-uGw" id="2Nk-x9-bOK"/>
+                        <outlet property="nextButton" destination="AlC-C3-F9M" id="ept-1i-VpF"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="49.618320610687022" y="101.40845070422536"/>
+        </scene>
+        <!--Big View Controller-->
+        <scene sceneID="N2t-8x-Gmf">
+            <objects>
+                <viewController id="R3F-O2-bjF" customClass="BigViewController" customModule="SlideshowApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="4i3-vY-rA1">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="aLs-me-xqA">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="729"/>
+                            </imageView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="s6Y-gP-2qj">
+                                <rect key="frame" x="0.0" y="739" width="393" height="35"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="戻る"/>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="kfa-zk-QaN"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="kfa-zk-QaN" firstAttribute="trailing" secondItem="s6Y-gP-2qj" secondAttribute="trailing" id="2qX-bY-NJ4"/>
+                            <constraint firstItem="s6Y-gP-2qj" firstAttribute="top" secondItem="aLs-me-xqA" secondAttribute="bottom" constant="10" id="9af-Xa-PaI"/>
+                            <constraint firstItem="aLs-me-xqA" firstAttribute="leading" secondItem="kfa-zk-QaN" secondAttribute="leading" id="Y7Q-Pa-KHq"/>
+                            <constraint firstItem="kfa-zk-QaN" firstAttribute="trailing" secondItem="aLs-me-xqA" secondAttribute="trailing" id="at4-sC-7ca"/>
+                            <constraint firstItem="kfa-zk-QaN" firstAttribute="bottom" secondItem="s6Y-gP-2qj" secondAttribute="bottom" constant="10" id="iuN-hH-7HB"/>
+                            <constraint firstItem="s6Y-gP-2qj" firstAttribute="leading" secondItem="kfa-zk-QaN" secondAttribute="leading" id="qyZ-sx-Wnh"/>
+                            <constraint firstItem="aLs-me-xqA" firstAttribute="top" secondItem="4i3-vY-rA1" secondAttribute="top" id="vdu-XD-Hpg"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="leftButton" destination="s6Y-gP-2qj" id="YQe-kn-GH4"/>
+                        <outlet property="resultImageView" destination="aLs-me-xqA" id="wva-Zu-pse"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="idp-QY-HfH" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="751.90839694656484" y="108.45070422535211"/>
         </scene>
     </scenes>
+    <resources>
+        <image name="image1" width="666" height="1182"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
 </document>

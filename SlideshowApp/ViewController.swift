@@ -14,6 +14,7 @@ class ViewController: UIViewController {
     
     @IBOutlet weak var backButton: UIButton!
     
+    @IBOutlet weak var backgroundImageView: UIImageView!
     var timer: Timer?
     var currentIndex = 0
     var isRunning = false
@@ -33,19 +34,22 @@ class ViewController: UIViewController {
         imageView.addGestureRecognizer(tapGesture)
     }
     
-    @objc func imageTapped(){
-        if let nextVC = storyboard?.instantiateViewController(withIdentifier: "BigViewController"){
-            navigationController?.pushViewController(nextVC, animated: true)
+    @objc func imageTapped(_ sender: Any){
+        let storyboard = UIStoryboard(name: "Main", bundle: nil)
+        if let nextVC = storyboard.instantiateViewController(withIdentifier: "BigViewController") as? BigViewController{
+            //navigationController?.pushViewController(nextVC, animated: true)
+            nextVC.x = images[currentIndex]!
+            self.present(nextVC, animated: true, completion: nil)
         }
         
     }
     
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+    //override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         
-        let bigViewController: BigViewController = segue.destination as! BigViewController
+    //    let bigViewController: BigViewController = segue.destination as! BigViewController
         
-        bigViewController.x = images[currentIndex]!
-    }
+        //bigViewController.x = images[currentIndex]!
+    //}
     
     
     

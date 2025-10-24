@@ -16,10 +16,15 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="backGroundImage" translatesAutoresizingMaskIntoConstraints="NO" id="nmh-qs-gBC">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                            </imageView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="utq-hx-XkB">
                                 <rect key="frame" x="67" y="598" width="56" height="35"/>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="戻る"/>
+                                <buttonConfiguration key="configuration" style="plain" title="戻る">
+                                    <color key="baseForegroundColor" systemColor="systemYellowColor"/>
+                                </buttonConfiguration>
                                 <connections>
                                     <action selector="backButton:" destination="BYZ-38-t0r" eventType="touchUpInside" id="UVQ-Wy-ZXZ"/>
                                 </connections>
@@ -27,7 +32,9 @@
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="yGE-NL-TRD">
                                 <rect key="frame" x="148" y="598" width="97" height="35"/>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="再生/停止"/>
+                                <buttonConfiguration key="configuration" style="plain" title="再生/停止">
+                                    <color key="baseForegroundColor" systemColor="systemGreenColor"/>
+                                </buttonConfiguration>
                                 <connections>
                                     <action selector="toggleButton:" destination="BYZ-38-t0r" eventType="touchUpInside" id="swX-eZ-cm8"/>
                                 </connections>
@@ -36,13 +43,14 @@
                                 <rect key="frame" x="30" y="148" width="333" height="400"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="400" id="Qb2-Gm-xtb"/>
-                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="328" id="TqR-W7-6Ot"/>
                                 </constraints>
                             </imageView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AlC-C3-F9M">
                                 <rect key="frame" x="270" y="598" width="56" height="35"/>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="進む"/>
+                                <buttonConfiguration key="configuration" style="plain" title="進む">
+                                    <color key="baseForegroundColor" systemColor="systemYellowColor"/>
+                                </buttonConfiguration>
                                 <connections>
                                     <action selector="nextButton:" destination="BYZ-38-t0r" eventType="touchUpInside" id="PAw-es-zre"/>
                                 </connections>
@@ -52,11 +60,14 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="utq-hx-XkB" firstAttribute="top" secondItem="NuV-vC-uGw" secondAttribute="bottom" constant="50" id="0vJ-Bk-GBM"/>
-                            <constraint firstItem="NuV-vC-uGw" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="30" id="BCG-4t-FKm"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="nmh-qs-gBC" secondAttribute="trailing" id="3CZ-Pg-lnC"/>
+                            <constraint firstItem="nmh-qs-gBC" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" id="AwY-g1-suZ"/>
                             <constraint firstItem="utq-hx-XkB" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="67" id="GjK-66-flT"/>
                             <constraint firstItem="NuV-vC-uGw" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="30" id="Sqi-b6-4jh"/>
                             <constraint firstItem="AlC-C3-F9M" firstAttribute="leading" secondItem="yGE-NL-TRD" secondAttribute="trailing" constant="25" id="ZvY-dg-F6Q"/>
+                            <constraint firstAttribute="bottom" secondItem="nmh-qs-gBC" secondAttribute="bottom" id="aBs-id-Las"/>
                             <constraint firstItem="yGE-NL-TRD" firstAttribute="top" secondItem="NuV-vC-uGw" secondAttribute="bottom" constant="50" id="aO1-mm-b6O"/>
+                            <constraint firstItem="nmh-qs-gBC" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="cVZ-hx-12V"/>
                             <constraint firstItem="yGE-NL-TRD" firstAttribute="leading" secondItem="utq-hx-XkB" secondAttribute="trailing" constant="25" id="eaz-RE-djr"/>
                             <constraint firstItem="NuV-vC-uGw" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="30" id="gXt-gd-2fR"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="AlC-C3-F9M" secondAttribute="trailing" constant="67" id="ibR-f5-txt"/>
@@ -66,6 +77,7 @@
                     </view>
                     <connections>
                         <outlet property="backButton" destination="utq-hx-XkB" id="7Xf-Ws-iS5"/>
+                        <outlet property="backgroundImageView" destination="nmh-qs-gBC" id="jf4-1w-NvP"/>
                         <outlet property="imageView" destination="NuV-vC-uGw" id="2Nk-x9-bOK"/>
                         <outlet property="nextButton" destination="AlC-C3-F9M" id="ept-1i-VpF"/>
                     </connections>
@@ -77,7 +89,7 @@
         <!--Big View Controller-->
         <scene sceneID="N2t-8x-Gmf">
             <objects>
-                <viewController id="R3F-O2-bjF" customClass="BigViewController" customModule="SlideshowApp" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="BigViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="R3F-O2-bjF" customClass="BigViewController" customModule="SlideshowApp" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="4i3-vY-rA1">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -89,6 +101,9 @@
                                 <rect key="frame" x="0.0" y="739" width="393" height="35"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="戻る"/>
+                                <connections>
+                                    <action selector="backAction:" destination="R3F-O2-bjF" eventType="touchUpInside" id="sbW-ak-gWa"/>
+                                </connections>
                             </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="kfa-zk-QaN"/>
@@ -104,7 +119,6 @@
                         </constraints>
                     </view>
                     <connections>
-                        <outlet property="leftButton" destination="s6Y-gP-2qj" id="YQe-kn-GH4"/>
                         <outlet property="resultImageView" destination="aLs-me-xqA" id="wva-Zu-pse"/>
                     </connections>
                 </viewController>
@@ -114,9 +128,16 @@
         </scene>
     </scenes>
     <resources>
+        <image name="backGroundImage" width="480" height="360"/>
         <image name="image1" width="666" height="1182"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemGreenColor">
+            <color red="0.20392156859999999" green="0.78039215689999997" blue="0.34901960780000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemYellowColor">
+            <color red="1" green="0.80000000000000004" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

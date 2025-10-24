@@ -10,9 +10,11 @@ import UIKit
 class BigViewController: UIViewController {
     @IBOutlet weak var resultImageView: UIImageView!
     
-    @IBOutlet weak var leftButton: UIButton!
-    var x = UIImage(named:"image1")!
+    var x:UIImage?
 
+    @IBAction func backAction(_ sender: Any) {
+        dismiss(animated: true)
+    }
     override func viewDidLoad() {
         super.viewDidLoad()
 

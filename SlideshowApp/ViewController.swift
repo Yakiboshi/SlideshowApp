@@ -37,7 +37,7 @@ class ViewController: UIViewController {
     @objc func imageTapped(_ sender: Any){
         let storyboard = UIStoryboard(name: "Main", bundle: nil)
         if let nextVC = storyboard.instantiateViewController(withIdentifier: "BigViewController") as? BigViewController{
-            //navigationController?.pushViewController(nextVC, animated: true)
+            stopTimer()
             nextVC.x = images[currentIndex]!
             self.present(nextVC, animated: true, completion: nil)
         }
@@ -59,7 +59,7 @@ class ViewController: UIViewController {
         } else {
             startTimer()
         }
-        isRunning.toggle()
+        
         
         
     }
@@ -71,7 +71,7 @@ class ViewController: UIViewController {
         backButton.alpha = 0.5
         nextButton.isEnabled = false
         nextButton.alpha = 0.5
-        
+        isRunning = true
     }
     
     func stopTimer(){
@@ -82,6 +82,7 @@ class ViewController: UIViewController {
         backButton.alpha = 1.0
         nextButton.isEnabled = true
         nextButton.alpha = 1.0
+        isRunning = false
     }
     
     @objc func updateImage(){
